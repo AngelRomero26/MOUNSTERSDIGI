@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { MounsterServices } from './services/mounsters.service';
 
 @Component({
   selector: 'app-root',
@@ -6,5 +7,17 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'MOUNSTERSDIGI';
+  mounsters: any;
+
+  constructor(public mounster: MounsterServices){
+    
+  }
+
+  ngOnInit () {
+    this.mounster.getMounsters().subscribe
+    (
+      (r) => {this.mounsters = r; console.log(r);},
+      (e) => {console.log(e)}
+    )
+  }
 }
